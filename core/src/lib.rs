@@ -1,0 +1,34 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+/// Lifecycle status enum and atomic handle
+pub mod status;
+
+/// orderbook data structures and live sync engine
+#[cfg(feature = "engine")]
+pub mod orderbook;
+
+/// account state machine — deterministic event-sourced account tracking
+#[cfg(feature = "account")]
+pub mod account;
+
+#[cfg(feature = "engine")]
+pub use orderbook::{
+    BookUpdate, BoundedVec, CurrencyPair, Cumulative, EngineError, Orderbook, OrderbookEngine,
+    ReconciliationHealthView, SortedVec,
+};
+
+#[cfg(feature = "engine")]
+pub mod liquidation;
+
+#[cfg(feature = "engine")]
+pub use liquidation::{
+    cum_depth_at, depth_curve, CurveRow as LiquidationCurveRow, Flow, LiqPosition,
+    LiquidationMap, LiquidationMapCompute, MarkInfo, PositionSide,
+};
+
+pub use status::{EngineStatus, StatusHandle};
+
+#[cfg(feature = "account")]
+pub use account::{
+    AccountEngine, AccountError, AccountEvent, AccountState, ExchangeSnapshot, OpenOrder,
+    OrderStatus, Position, RecentFill, ReconciliationDiff, Side, SpotBalance,
+};
